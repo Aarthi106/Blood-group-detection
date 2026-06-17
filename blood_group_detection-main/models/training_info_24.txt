@@ -1,0 +1,6 @@
+Model: blood_group_24_epochs_1.h5
+Accuracy: 0.9127
+Max Epochs: 24
+Batch Size: 16
+Training Date: 2026-04-26 08:17:12.586246
+Encoder: models\label_encoder_24.pkl

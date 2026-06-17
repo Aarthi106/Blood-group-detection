@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Group Detection - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tint"></i>
+                    <span>BloodDetect</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="/dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/detect">
+                        <i class="fas fa-microscope"></i>
+                        <span>Detection</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/research">
+                        <i class="fas fa-flask"></i>
+                        <span>Research</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/admin">
+                        <i class="fas fa-cog"></i>
+                        <span>Admin</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">System User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Analytics Dashboard</h1>
+                    <p>Real-time blood group detection insights</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="refreshStats()">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <div class="date-filter">
+                        <select id="dateRange">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="totalPredictions">0</h3>
+                        <p class="stat-label">Total Predictions</p>
+                        <span class="stat-change positive" id="predictionsChange">+0%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="accuracyRate">0%</h3>
+                        <p class="stat-label">Accuracy Rate</p>
+                        <span class="stat-change positive" id="accuracyChange">+0%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="activeUsers">0</h3>
+                        <p class="stat-label">Active Users</p>
+                        <span class="stat-change neutral" id="usersChange">0%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="avgProcessingTime">0ms</h3>
+                        <p class="stat-label">Avg Processing Time</p>
+                        <span class="stat-change positive" id="speedChange">-0%</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Recent Activity -->
+            <div class="recent-activity-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>Recent Predictions</h3>
+                        <a href="/history" class="view-all">View All</a>
+                    </div>
+                    <div class="activity-list" id="recentPredictions">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-title">Camera Prediction</p>
+                                <p class="activity-subtitle">Blood Group: A+</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                            <div class="activity-status success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detection Methods -->
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>Detection Methods</h3>
+                    </div>
+                    <div class="method-grid">
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="method-info">
+                                <span class="method-name">Camera</span>
+                                <span class="method-count" id="cameraCount">0</span>
+                            </div>
+                        </div>
+
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <div class="method-info">
+                                <span class="method-name">Upload</span>
+                                <span class="method-count" id="uploadCount">0</span>
+                            </div>
+                        </div>
+
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="method-info">
+                                <span class="method-name">Batch</span>
+                                <span class="method-count" id="batchCount">0</span>
+                            </div>
+                        </div>
+
+                                            </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="system-status-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <h3>System Status</h3>
+                        <div class="status-indicator" id="systemStatus">
+                            <span class="status-dot healthy"></span>
+                            <span>Healthy</span>
+                        </div>
+                    </div>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">CPU Usage</span>
+                            <span class="status-value" id="cpuUsage">12%</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Memory</span>
+                            <span class="status-value" id="memoryUsage">256MB</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Database</span>
+                            <span class="status-value" id="dbSize">2.4MB</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Uptime</span>
+                            <span class="status-value" id="uptime">2h 15m</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

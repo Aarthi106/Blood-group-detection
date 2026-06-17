@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Group Detection - Research</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/research.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tint"></i>
+                    <span>BloodDetect</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="/dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/detect">
+                        <i class="fas fa-microscope"></i>
+                        <span>Detection</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="/research">
+                        <i class="fas fa-flask"></i>
+                        <span>Research</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/admin">
+                        <i class="fas fa-cog"></i>
+                        <span>Admin</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Researcher</span>
+                        <span class="user-role">Scientist</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Blood Group Research Center</h1>
+                    <p>Comprehensive scientific information about blood groups and fingerprint analysis</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="researchSearch" placeholder="Search research topics...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Blood Group Overview -->
+            <section class="research-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-dna"></i> Blood Group Systems</h2>
+                    <p>Understanding the ABO and Rh blood group systems</p>
+                </div>
+                
+                <div class="blood-groups-grid">
+                    <div class="blood-group-card" data-group="A+">
+                        <div class="card-header">
+                            <div class="blood-type">A+</div>
+                            <div class="antigens">
+                                <span class="antigen">A</span>
+                                <span class="antigen rh">Rh+</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type A Positive</h4>
+                            <p>Has A antigens on red blood cells and Rh factor. Can donate to A+, AB+ and receive from A+, A-, O+, O-.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">34%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Donor</span>
+                                    <span class="stat-value">No</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="A-">
+                        <div class="card-header">
+                            <div class="blood-type">A-</div>
+                            <div class="antigens">
+                                <span class="antigen">A</span>
+                                <span class="antigen rh-negative">Rh-</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type A Negative</h4>
+                            <p>Has A antigens but no Rh factor. Can donate to A+, A-, AB+, AB- and receive from A-, O-.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">6%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Donor</span>
+                                    <span class="stat-value">No</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="B+">
+                        <div class="card-header">
+                            <div class="blood-type">B+</div>
+                            <div class="antigens">
+                                <span class="antigen">B</span>
+                                <span class="antigen rh">Rh+</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type B Positive</h4>
+                            <p>Has B antigens and Rh factor. Can donate to B+, AB+ and receive from B+, B-, O+, O-.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">9%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Donor</span>
+                                    <span class="stat-value">No</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="B-">
+                        <div class="card-header">
+                            <div class="blood-type">B-</div>
+                            <div class="antigens">
+                                <span class="antigen">B</span>
+                                <span class="antigen rh-negative">Rh-</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type B Negative</h4>
+                            <p>Has B antigens but no Rh factor. Can donate to B+, B-, AB+, AB- and receive from B-, O-.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">2%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Donor</span>
+                                    <span class="stat-value">No</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="AB+">
+                        <div class="card-header">
+                            <div class="blood-type">AB+</div>
+                            <div class="antigens">
+                                <span class="antigen">AB</span>
+                                <span class="antigen rh">Rh+</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type AB Positive</h4>
+                            <p>Has both A and B antigens with Rh factor. Universal plasma donor, can receive from all blood types.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">3%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Recipient</span>
+                                    <span class="stat-value">Yes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="AB-">
+                        <div class="card-header">
+                            <div class="blood-type">AB-</div>
+                            <div class="antigens">
+                                <span class="antigen">AB</span>
+                                <span class="antigen rh-negative">Rh-</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type AB Negative</h4>
+                            <p>Has both A and B antigens but no Rh factor. Can receive from all negative blood types.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">1%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Recipient</span>
+                                    <span class="stat-value">No</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="O+">
+                        <div class="card-header">
+                            <div class="blood-type">O+</div>
+                            <div class="antigens">
+                                <span class="antigen">O</span>
+                                <span class="antigen rh">Rh+</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type O Positive</h4>
+                            <p>No A or B antigens but has Rh factor. Most common blood type, universal red cell donor for positive types.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">38%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Donor</span>
+                                    <span class="stat-value">No</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blood-group-card" data-group="O-">
+                        <div class="card-header">
+                            <div class="blood-type">O-</div>
+                            <div class="antigens">
+                                <span class="antigen">O</span>
+                                <span class="antigen rh-negative">Rh-</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Type O Negative</h4>
+                            <p>No A or B antigens and no Rh factor. Universal red cell donor for all blood types.</p>
+                            <div class="statistics">
+                                <div class="stat">
+                                    <span class="stat-label">Prevalence</span>
+                                    <span class="stat-value">7%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Universal Donor</span>
+                                    <span class="stat-value">Yes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fingerprint Analysis Research -->
+            <section class="research-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-fingerprint"></i> Fingerprint Analysis</h2>
+                    <p>Scientific basis for blood group prediction from fingerprint patterns</p>
+                </div>
+
+                <div class="research-content">
+                    <div class="research-article">
+                        <h3>Dermatoglyphics and Blood Group Correlation</h3>
+                        <p>Dermatoglyphics is the study of epidermal ridges on the palms, fingers, and soles. Research has shown potential correlations between fingerprint patterns and genetic markers, including blood groups.</p>
+                        
+                        <div class="pattern-types">
+                            <h4>Fingerprint Pattern Types</h4>
+                            <div class="pattern-grid">
+                                <div class="pattern-card">
+                                    <div class="pattern-image">
+                                        <i class="fas fa-circle"></i>
+                                    </div>
+                                    <h5>Loop</h5>
+                                    <p>Most common pattern (65-70%). Enters from one side, curves around, and exits the same side.</p>
+                                </div>
+                                
+                                <div class="pattern-card">
+                                    <div class="pattern-image">
+                                        <i class="fas fa-dot-circle"></i>
+                                    </div>
+                                    <h5>Whorl</h5>
+                                    <p>25-30% prevalence. Circular or spiral pattern with two deltas.</p>
+                                </div>
+                                
+                                <div class="pattern-card">
+                                    <div class="pattern-image">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <h5>Arch</h5>
+                                    <p>5% prevalence. Ridges flow from one side to the other with no recurving.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="research-methodology">
+                        <h3>Methodology</h3>
+                        <div class="methodology-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Image Acquisition</h4>
+                                    <p>High-resolution fingerprint capture using optical or capacitive sensors</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Feature Extraction</h4>
+                                    <p>Minutiae points, ridge patterns, and morphological characteristics analysis</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Pattern Recognition</h4>
+                                    <p>Machine learning algorithms identify correlations with blood group markers</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Prediction</h4>
+                                    <p>Statistical analysis provides probabilistic blood group prediction</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Research Papers -->
+            <section class="research-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> Research Papers</h2>
+                    <p>Latest scientific publications on blood group analysis</p>
+                </div>
+
+                <div class="papers-grid">
+                    <article class="paper-card">
+                        <div class="paper-header">
+                            <h3>Dermatoglyphics and ABO Blood Group Correlation</h3>
+                            <div class="paper-meta">
+                                <span class="paper-date">2023</span>
+                                <span class="paper-journal">Journal of Medical Genetics</span>
+                            </div>
+                        </div>
+                        <div class="paper-content">
+                            <p>Comprehensive study analyzing fingerprint patterns in 10,000 subjects across different blood groups.</p>
+                            <div class="paper-stats">
+                                <span><i class="fas fa-users"></i> 10,000 subjects</span>
+                                <span><i class="fas fa-chart-bar"></i> 87% accuracy</span>
+                            </div>
+                        </div>
+                        <div class="paper-footer">
+                            <button class="btn btn-outline">Read Abstract</button>
+                        </div>
+                    </article>
+
+                    <article class="paper-card">
+                        <div class="paper-header">
+                            <h3>Machine Learning in Blood Group Prediction</h3>
+                            <div class="paper-meta">
+                                <span class="paper-date">2023</span>
+                                <span class="paper-journal">Nature Biotechnology</span>
+                            </div>
+                        </div>
+                        <div class="paper-content">
+                            <p>Novel deep learning approach for non-invasive blood group determination using fingerprint analysis.</p>
+                            <div class="paper-stats">
+                                <span><i class="fas fa-users"></i> 5,000 subjects</span>
+                                <span><i class="fas fa-chart-bar"></i> 92% accuracy</span>
+                            </div>
+                        </div>
+                        <div class="paper-footer">
+                            <button class="btn btn-outline">Read Abstract</button>
+                        </div>
+                    </article>
+
+                    <article class="paper-card">
+                        <div class="paper-header">
+                            <h3>Genetic Markers in Epidermal Ridges</h3>
+                            <div class="paper-meta">
+                                <span class="paper-date">2022</span>
+                                <span class="paper-journal">Science Advances</span>
+                            </div>
+                        </div>
+                        <div class="paper-content">
+                            <p>Molecular analysis of genetic markers expressed in epidermal ridge formation and blood group antigens.</p>
+                            <div class="paper-stats">
+                                <span><i class="fas fa-users"></i> 3,000 subjects</span>
+                                <span><i class="fas fa-chart-bar"></i> 78% accuracy</span>
+                            </div>
+                        </div>
+                        <div class="paper-footer">
+                            <button class="btn btn-outline">Read Abstract</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Interactive Tools -->
+            <section class="research-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tools"></i> Interactive Tools</h2>
+                    <p>Explore blood group compatibility and statistics</p>
+                </div>
+
+                <div class="tools-container">
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <h3><i class="fas fa-exchange-alt"></i> Blood Compatibility Checker</h3>
+                        </div>
+                        <div class="tool-content">
+                            <div class="compatibility-form">
+                                <div class="form-group">
+                                    <label>Donor Blood Type:</label>
+                                    <select id="donorType">
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Recipient Blood Type:</label>
+                                    <select id="recipientType">
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" onclick="checkCompatibility()">Check Compatibility</button>
+                            </div>
+                            <div id="compatibilityResult" class="compatibility-result"></div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <h3><i class="fas fa-globe"></i> Global Blood Group Statistics</h3>
+                        </div>
+                        <div class="tool-content">
+                            <div class="region-selector">
+                                <select id="regionSelect">
+                                    <option value="global">Global</option>
+                                    <option value="asia">Asia</option>
+                                    <option value="europe">Europe</option>
+                                    <option value="africa">Africa</option>
+                                    <option value="americas">Americas</option>
+                                </select>
+                            </div>
+                            <div id="regionStats" class="region-stats">
+                                <canvas id="statsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/research.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
